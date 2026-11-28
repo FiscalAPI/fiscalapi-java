@@ -16,6 +16,8 @@ public class TicketItemTax extends SerializableDto {
     private String taxTypeCode;
     @JsonSerialize(using = BigDecimalSerializer.class)
     private BigDecimal taxRate;
+    @JsonSerialize(using = BigDecimalSerializer.class)
+    private BigDecimal base;
     private String taxFlagCode;
 
     /**
@@ -49,6 +51,17 @@ public class TicketItemTax extends SerializableDto {
 
     public void setTaxRate(BigDecimal taxRate) {
         this.taxRate = taxRate;
+    }
+
+    /**
+     * @return Base en las unidades de la cuota, hasta 6 decimales. Obligatoria con Cuota; con Tasa o Exento FiscalAPI la calcula
+     */
+    public BigDecimal getBase() {
+        return base;
+    }
+
+    public void setBase(BigDecimal base) {
+        this.base = base;
     }
 
     /**
