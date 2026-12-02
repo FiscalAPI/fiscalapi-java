@@ -34,24 +34,33 @@ class WebhookBackInteropTest {
     private static final String CANCELED_INVOICE_BODY = "{\"id\":\"" + EVENT_ID + "\",\"type\":\"invoice.canceled\","
             + "\"createdAt\":\"2026-10-12T18:47:53Z\",\"personId\":\"" + PERSON_ID + "\",\"data\":{\"relatedObject\":"
             + "{\"id\":\"" + INVOICE_ID + "\",\"type\":\"invoice\",\"url\":\"/api/v4/invoices/" + INVOICE_ID + "\"},"
-            + "\"status\":\"X\",\"previousStatus\":\"C\",\"reason\":null}}";
+            + "\"status\":\"X\",\"previousStatus\":\"C\",\"reason\":null,\"creditType\":null}}";
 
     private static final String REJECTED_CANCELLATION_BODY = "{\"id\":\"" + EVENT_ID + "\","
             + "\"type\":\"invoice.cancellation_rejected\",\"createdAt\":\"2026-10-12T18:47:53Z\",\"personId\":\""
             + PERSON_ID + "\",\"data\":{\"relatedObject\":{\"id\":\"" + INVOICE_ID + "\",\"type\":\"invoice\","
             + "\"url\":\"/api/v4/invoices/" + INVOICE_ID + "\"},\"status\":\"V\",\"previousStatus\":\"C\","
-            + "\"reason\":\"rejectedByRecipient\"}}";
+            + "\"reason\":\"rejectedByRecipient\",\"creditType\":null}}";
 
     private static final String COMPLETED_DOWNLOAD_REQUEST_BODY = "{\"id\":\"" + EVENT_ID + "\","
             + "\"type\":\"download_request.completed\",\"createdAt\":\"2026-10-12T18:47:53Z\",\"personId\":null,"
             + "\"data\":{\"relatedObject\":{\"id\":\"" + DOWNLOAD_REQUEST_ID + "\",\"type\":\"download_request\","
-            + "\"url\":\"/api/v4/download-requests/" + DOWNLOAD_REQUEST_ID + "\"},\"status\":null,\"previousStatus\":null,\"reason\":null}}";
+            + "\"url\":\"/api/v4/download-requests/" + DOWNLOAD_REQUEST_ID + "\"},\"status\":null,\"previousStatus\":null,\"reason\":null,\"creditType\":null}}";
+
+    private static final String CREDIT_BALANCE_OWNER_ID = "rl-test-wh011-owner-a000000000000000";
+
+    // El sobre real de un evento de saldo del back.
+    private static final String CREDIT_BALANCE_CRITICAL_BODY = "{\"id\":\"52bc066d-78dd-4210-ad20-8043aeff257d\","
+            + "\"type\":\"credit_balance.critical\",\"createdAt\":\"2026-12-02T12:42:38Z\","
+            + "\"personId\":\"" + CREDIT_BALANCE_OWNER_ID + "\",\"data\":{\"relatedObject\":{\"id\":\""
+            + CREDIT_BALANCE_OWNER_ID + "\",\"type\":\"person\",\"url\":\"/api/v4/people/" + CREDIT_BALANCE_OWNER_ID
+            + "\"},\"status\":\"critical\",\"previousStatus\":\"low\",\"reason\":null,\"creditType\":\"stamp\"}}";
 
     // El sobre de "Enviar prueba" del back (POST /api/v4/webhooks/{id}/test): el recurso es el webhook mismo.
     private static final String WEBHOOK_TEST_BODY = "{\"id\":\"" + EVENT_ID + "\",\"type\":\"webhook.test\","
             + "\"createdAt\":\"2026-10-12T18:47:53Z\",\"personId\":null,\"data\":{\"relatedObject\":{\"id\":\""
             + WEBHOOK_ID + "\",\"type\":\"webhook\",\"url\":\"/api/v4/webhooks/" + WEBHOOK_ID
-            + "\"},\"status\":null,\"previousStatus\":null,\"reason\":null}}";
+            + "\"},\"status\":null,\"previousStatus\":null,\"reason\":null,\"creditType\":null}}";
 
     @Test
     void aBackDeliverySignedDuringARotationVerifiesWithEitherSecretAndReadsEveryField() {
@@ -74,7 +83,26 @@ class WebhookBackInteropTest {
             assertEquals("X", event.getData().getStatus());
             assertEquals("C", event.getData().getPreviousStatus());
             assertNull(event.getData().getReason());
+            assertNull(event.getData().getCreditType());
         }
+    }
+
+    @Test
+    void aCreditBalanceEventReadsItsLevelsPersonAndCreditType() {
+        String secret = BackWebhookSigner.generateSecret();
+        Map<String, String> headers = BackWebhookSigner.headers("52bc066d-78dd-4210-ad20-8043aeff257d", TIMESTAMP,
+                CREDIT_BALANCE_CRITICAL_BODY, secret);
+
+        WebhookEvent event = verify(headers, CREDIT_BALANCE_CRITICAL_BODY, secret);
+
+        assertEquals(WebhookEventTypes.CREDIT_BALANCE_CRITICAL, event.getType());
+        assertEquals(CREDIT_BALANCE_OWNER_ID, event.getPersonId());
+        assertEquals("critical", event.getData().getStatus());
+        assertEquals("low", event.getData().getPreviousStatus());
+        assertEquals("stamp", event.getData().getCreditType());
+        assertEquals("person", event.getData().getRelatedObject().getType());
+        assertEquals(CREDIT_BALANCE_OWNER_ID, event.getData().getRelatedObject().getId());
+        assertEquals("/api/v4/people/" + CREDIT_BALANCE_OWNER_ID, event.getData().getRelatedObject().getUrl());
     }
 
     @Test
@@ -162,6 +190,9 @@ class WebhookBackInteropTest {
         assertEquals("download_request.abandoned", WebhookEventTypes.DOWNLOAD_REQUEST_ABANDONED);
         assertEquals("download_rule.suspended", WebhookEventTypes.DOWNLOAD_RULE_SUSPENDED);
         assertEquals("webhook.test", WebhookEventTypes.WEBHOOK_TEST);
+        assertEquals("credit_balance.low", WebhookEventTypes.CREDIT_BALANCE_LOW);
+        assertEquals("credit_balance.critical", WebhookEventTypes.CREDIT_BALANCE_CRITICAL);
+        assertEquals("credit_balance.depleted", WebhookEventTypes.CREDIT_BALANCE_DEPLETED);
     }
 
     private static WebhookEvent verify(Map<String, String> headers, String body, String secret) {

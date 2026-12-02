@@ -11,6 +11,7 @@ public class WebhookEventData extends SerializableDto {
     private String status;
     private String previousStatus;
     private String reason;
+    private String creditType;
 
     /**
      * @return El recurso que cambió de estado
@@ -54,5 +55,14 @@ public class WebhookEventData extends SerializableDto {
 
     public void setReason(String reason) {
         this.reason = reason;
+    }
+
+    /** @return Código del tipo de crédito ({@code stamp}, {@code validation}, {@code ticket}) en los eventos {@code credit_balance.*}; null en los demás */
+    public String getCreditType() {
+        return creditType;
+    }
+
+    public void setCreditType(String creditType) {
+        this.creditType = creditType;
     }
 }

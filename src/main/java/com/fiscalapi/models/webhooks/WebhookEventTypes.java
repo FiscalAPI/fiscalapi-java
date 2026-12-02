@@ -34,6 +34,15 @@ public final class WebhookEventTypes {
      */
     public static final String WEBHOOK_TEST = "webhook.test";
 
+    /** El saldo de un tipo de crédito bajó al nivel {@code low}; el tipo está en {@link WebhookEventData#getCreditType()}. */
+    public static final String CREDIT_BALANCE_LOW = "credit_balance.low";
+
+    /** El saldo de un tipo de crédito llegó al nivel {@code critical}; el tipo está en {@link WebhookEventData#getCreditType()}. */
+    public static final String CREDIT_BALANCE_CRITICAL = "credit_balance.critical";
+
+    /** El saldo de un tipo de crédito se agotó ({@code depleted}); el tipo está en {@link WebhookEventData#getCreditType()}. */
+    public static final String CREDIT_BALANCE_DEPLETED = "credit_balance.depleted";
+
     private WebhookEventTypes() {
     }
 }

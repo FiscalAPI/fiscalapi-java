@@ -23,7 +23,7 @@ public class WebhookRelatedObject extends SerializableDto {
     }
 
     /**
-     * @return Tipo de recurso: {@code invoice}, {@code download_request}, {@code download_rule} o
+     * @return Tipo de recurso: {@code invoice}, {@code download_request}, {@code download_rule}, {@code person} o
      * {@code webhook} (el de {@link WebhookEventTypes#WEBHOOK_TEST}); el conjunto puede crecer
      */
     public String getType() {
