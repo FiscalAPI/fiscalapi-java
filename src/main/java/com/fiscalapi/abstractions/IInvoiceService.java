@@ -21,6 +21,7 @@ public interface IInvoiceService extends IFiscalApiService<Invoice> {
      * Con idempotencyKey (hasta 64 caracteres ASCII visibles, sin espacios) se envía el header Idempotency-Key: repetir
      * la misma petición con la misma llave de idempotencia dentro de 24 horas devuelve la respuesta original; otra petición con la misma
      * llave de idempotencia responde 422, y una petición original todavía en proceso responde 409. Con null, el header no se envía.
+     * Un 422 también llega cuando el emisor va por id y la llave privada (.key) de su CSD guardado no tiene su contraseña; hay que volver a cargar el certificado (.cer) y la llave privada (.key) con su contraseña, y reintentar con una llave de idempotencia nueva.
      *
      * @param model          Factura a crear
      * @param idempotencyKey Valor del header Idempotency-Key, o null para no enviarlo
@@ -29,6 +30,7 @@ public interface IInvoiceService extends IFiscalApiService<Invoice> {
     ApiResponse<Invoice> create(Invoice model, String idempotencyKey);
 
     //Cancelar una factura, por referencias o por valores.
+    // Al cancelar por referencias (con id), un 422 también llega cuando la llave privada (.key) del CSD guardado del emisor no tiene su contraseña; hay que volver a cargar el certificado (.cer) y la llave privada (.key) con su contraseña.
     ApiResponse<InvoiceCancellationResponse> cancel(InvoiceCancellationRequest request);
 
     // Consultar la situación (status) de una factura.
