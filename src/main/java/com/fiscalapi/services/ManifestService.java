@@ -7,6 +7,9 @@ import com.fiscalapi.common.FiscalApiSettings;
 import com.fiscalapi.models.invoicing.FileResponse;
 import com.fiscalapi.models.manifests.SignManifestRequest;
 
+import java.util.Collections;
+import java.util.Map;
+
 /**
  * Implementa la firma de carta manifiesto sobre el recurso "manifests".
  *
@@ -18,6 +21,8 @@ import com.fiscalapi.models.manifests.SignManifestRequest;
  * se comprueba que la solicitud no sea nula.</p>
  */
 public class ManifestService implements IManifestService {
+
+    private static final String IDEMPOTENCY_KEY_HEADER = "Idempotency-Key";
 
     private final IFiscalApiHttpClient httpClient;
     private final FiscalApiSettings settings;
@@ -38,11 +43,19 @@ public class ManifestService implements IManifestService {
 
     @Override
     public ApiResponse<FileResponse> sign(SignManifestRequest requestModel) {
+        return sign(requestModel, null);
+    }
+
+    @Override
+    public ApiResponse<FileResponse> sign(SignManifestRequest requestModel, String idempotencyKey) {
         if (requestModel == null) {
             throw new IllegalArgumentException("No se acepta una solicitud de firma nula");
         }
 
-        return httpClient.post(buildEndpoint(), requestModel, FileResponse.class);
+        Map<String, String> headers = idempotencyKey == null
+                ? null
+                : Collections.singletonMap(IDEMPOTENCY_KEY_HEADER, idempotencyKey);
+        return httpClient.post(buildEndpoint(), requestModel, FileResponse.class, headers);
     }
 
     private String buildEndpoint() {

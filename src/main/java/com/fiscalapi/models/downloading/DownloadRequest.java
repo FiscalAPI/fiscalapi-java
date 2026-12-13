@@ -66,6 +66,7 @@ public class DownloadRequest extends BaseDto {
     private List<String> packageIds;
     private Boolean isReadyToDownload;
     private Integer retriesCount;
+    private String tenantId;
 
     /**
      * Constructor por defecto
@@ -529,5 +530,19 @@ public class DownloadRequest extends BaseDto {
      */
     public void setRetriesCount(Integer retriesCount) {
         this.retriesCount = retriesCount;
+    }
+
+    /**
+     * @return ID del tenant al que pertenece la solicitud de descarga. Solo lectura.
+     */
+    public String getTenantId() {
+        return tenantId;
+    }
+
+    /**
+     * @param tenantId ID del tenant al que pertenece la solicitud de descarga. Lo asigna el API.
+     */
+    public void setTenantId(String tenantId) {
+        this.tenantId = tenantId;
     }
 }
