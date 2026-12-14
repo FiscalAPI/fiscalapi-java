@@ -13,6 +13,8 @@ public class ItemTax {
     private BigDecimal taxRate;
     @JsonSerialize(using = BigDecimalSerializer.class)
     private BigDecimal base;
+    @JsonSerialize(using = BigDecimalSerializer.class)
+    private BigDecimal amount;
     private String taxFlagCode;
 
     public String getTaxCode() {
@@ -34,12 +36,22 @@ public class ItemTax {
     public void setTaxRate(BigDecimal taxRate) {
         this.taxRate = taxRate;
     }
-    /** Base en las unidades de la cuota, hasta 6 decimales. Obligatoria con Cuota; con Tasa o Exento FiscalAPI la calcula. */
+    /**
+     * Base en las unidades de la cuota, hasta 6 decimales. Obligatoria con Cuota; con Tasa o Exento FiscalAPI la calcula.
+     * En la respuesta es la base con la que se timbró el traslado o la retención.
+     */
     public BigDecimal getBase() {
         return base;
     }
     public void setBase(BigDecimal base) {
         this.base = base;
+    }
+    /** Importe del traslado o la retención timbrado. Llega al crear y en getById; lo asigna el API y al crear no se envía. */
+    public BigDecimal getAmount() {
+        return amount;
+    }
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
     }
     public String getTaxFlagCode() {
         return taxFlagCode;

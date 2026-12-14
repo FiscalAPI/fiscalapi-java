@@ -84,18 +84,18 @@ Compatible con múltiples versiones de Java (desde **Java 8** en adelante)
 <dependency>
     <groupId>com.fiscalapi</groupId>
     <artifactId>fiscalapi</artifactId>
-    <version>4.0.479</version>
+    <version>4.0.484</version>
 </dependency>
 ```
 
 **Gradle (Groovy)**:
 ```groovy
-implementation 'com.fiscalapi:fiscalapi:4.0.479'
+implementation 'com.fiscalapi:fiscalapi:4.0.484'
 ```
 
 **Gradle (Kotlin)**:
 ```kotlin
-implementation("com.fiscalapi:fiscalapi:4.0.479")
+implementation("com.fiscalapi:fiscalapi:4.0.484")
 ```
 
 Para más información, consulta [Snippets en Maven Central](https://central.sonatype.com/artifact/com.fiscalapi/fiscalapi).
@@ -434,6 +434,13 @@ if (apiResponse.isSucceeded()) {
 ```
 
 Al firmar, todas las personas del tenant con el RFC del certificado quedan con `manifestStatusId` en `Signed`.
+
+Para reintentos seguros, pasa tu propia `Idempotency-Key` (hasta 64 caracteres ASCII visibles, sin espacios): repetir la misma petición con la misma llave de idempotencia dentro de 24 horas devuelve la respuesta original en lugar de firmar otra vez, también si fue un error. El SDK no genera la llave de idempotencia ni reintenta por su cuenta. Para reenviar después de un error, usa una llave nueva.
+
+```java
+// Con la misma llave de idempotencia, repetir esta llamada devuelve la respuesta original
+ApiResponse<FileResponse> apiResponse = client.getManifestService().sign(request, "550e8400-e29b-41d4-a716-446655440000");
+```
 
 ---
 

@@ -28,6 +28,7 @@ public class DownloadRule extends BaseDto {
     // Vigente, Cancelado
     private String satInvoiceStatusId;
     private CatalogDto satInvoiceStatus;
+    private String tenantId;
 
     /**
      * Constructor por defecto
@@ -201,5 +202,19 @@ public class DownloadRule extends BaseDto {
      */
     public void setSatInvoiceStatus(CatalogDto satInvoiceStatus) {
         this.satInvoiceStatus = satInvoiceStatus;
+    }
+
+    /**
+     * @return ID del tenant al que pertenece la regla de descarga. Solo lectura.
+     */
+    public String getTenantId() {
+        return tenantId;
+    }
+
+    /**
+     * @param tenantId ID del tenant al que pertenece la regla de descarga. Lo asigna el API.
+     */
+    public void setTenantId(String tenantId) {
+        this.tenantId = tenantId;
     }
 }

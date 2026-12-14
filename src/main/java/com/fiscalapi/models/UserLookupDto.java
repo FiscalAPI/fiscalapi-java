@@ -22,4 +22,19 @@ public class UserLookupDto extends BaseDto {
     }
 
     private String legalName;
+    private String tenantId;
+
+    /**
+     * @return ID del tenant al que pertenece la persona. Solo lectura.
+     */
+    public String getTenantId() {
+        return tenantId;
+    }
+
+    /**
+     * @param tenantId ID del tenant al que pertenece la persona. Lo asigna el API.
+     */
+    public void setTenantId(String tenantId) {
+        this.tenantId = tenantId;
+    }
 }

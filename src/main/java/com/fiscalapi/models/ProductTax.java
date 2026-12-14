@@ -65,6 +65,7 @@ public class ProductTax extends BaseDto {
      * Objeto expandido del catálogo del tipo de impuesto.
      */
     private CatalogDto taxType;
+    private String tenantId;
 
     /**
      * Constructor por defecto.
@@ -218,4 +219,18 @@ public class ProductTax extends BaseDto {
     }
 
 
+
+    /**
+     * @return ID del tenant al que pertenece el impuesto del producto. Solo lectura.
+     */
+    public String getTenantId() {
+        return tenantId;
+    }
+
+    /**
+     * @param tenantId ID del tenant al que pertenece el impuesto del producto. Lo asigna el API.
+     */
+    public void setTenantId(String tenantId) {
+        this.tenantId = tenantId;
+    }
 }

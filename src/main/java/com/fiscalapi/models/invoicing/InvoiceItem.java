@@ -15,6 +15,8 @@ public class InvoiceItem {
     private BigDecimal quantity;
     @JsonSerialize(using = BigDecimalSerializer.class)
     private BigDecimal discount;
+    @JsonSerialize(using = BigDecimalSerializer.class)
+    private BigDecimal amount;
     private String unitOfMeasurementCode;
     private String unitOfMeasurement;
     private String description;
@@ -56,6 +58,13 @@ public class InvoiceItem {
     }
     public void setDiscount(BigDecimal discount) {
         this.discount = discount;
+    }
+    /** Importe del concepto (Importe del CFDI). Llega al crear y en getById; lo asigna el API y al crear no se envía. */
+    public BigDecimal getAmount() {
+        return amount;
+    }
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
     }
     public String getUnitOfMeasurementCode() {
         return unitOfMeasurementCode;

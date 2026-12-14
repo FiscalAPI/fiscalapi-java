@@ -75,6 +75,7 @@ public class Product extends BaseDto {
      * Impuestos aplicables al producto.
      */
     private List<ProductTax> productTaxes;
+    private String tenantId;
 
     /**
      * Constructor por defecto.
@@ -244,4 +245,18 @@ public class Product extends BaseDto {
         this.productTaxes = productTaxes;
     }
 
+
+    /**
+     * @return ID del tenant al que pertenece el producto. Solo lectura.
+     */
+    public String getTenantId() {
+        return tenantId;
+    }
+
+    /**
+     * @param tenantId ID del tenant al que pertenece el producto. Lo asigna el API.
+     */
+    public void setTenantId(String tenantId) {
+        this.tenantId = tenantId;
+    }
 }

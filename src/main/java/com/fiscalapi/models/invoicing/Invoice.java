@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fiscalapi.OptUtil;
 import com.fiscalapi.common.BaseDto;
 import com.fiscalapi.common.CatalogDto;
+import com.fiscalapi.models.invoicing.localTaxes.LocalTax;
 import com.fiscalapi.models.invoicing.paymentComplement.InvoicePayment;
 import com.fiscalapi.serialization.BigDecimalSerializer;
 
@@ -32,6 +33,19 @@ public class Invoice extends BaseDto{
     private BigDecimal discount;
     @JsonSerialize(using = BigDecimalSerializer.class)
     private BigDecimal total;
+    @JsonSerialize(using = BigDecimalSerializer.class)
+    private BigDecimal totalTransferredTaxes;
+    @JsonSerialize(using = BigDecimalSerializer.class)
+    private BigDecimal totalWithheldTaxes;
+    @JsonSerialize(using = BigDecimalSerializer.class)
+    private BigDecimal totalFederalTransferredTaxes;
+    @JsonSerialize(using = BigDecimalSerializer.class)
+    private BigDecimal totalFederalWithheldTaxes;
+    @JsonSerialize(using = BigDecimalSerializer.class)
+    private BigDecimal totalLocalTransferredTaxes;
+    @JsonSerialize(using = BigDecimalSerializer.class)
+    private BigDecimal totalLocalWithheldTaxes;
+    private List<LocalTax> localTaxes;
     @JsonIgnore
     private LocalDateTime date;
     private String paymentFormCode;
@@ -54,6 +68,7 @@ public class Invoice extends BaseDto{
 
 
     private CatalogDto status;
+    private String tenantId;
 
     /**
      * Constructor por defecto
@@ -147,6 +162,114 @@ public class Invoice extends BaseDto{
      */
     public void setTotal(BigDecimal total) {
         this.total = total;
+    }
+
+    /**
+     * @return Total de impuestos trasladados, en la moneda de la factura, con los impuestos locales; 0 en pagos y
+     * nómina. Llega al crear y en {@code getById}. Solo lectura.
+     */
+    public BigDecimal getTotalTransferredTaxes() {
+        return totalTransferredTaxes;
+    }
+
+    /**
+     * @param totalTransferredTaxes Total de impuestos trasladados. Lo asigna el API; al crear no se envía.
+     */
+    public void setTotalTransferredTaxes(BigDecimal totalTransferredTaxes) {
+        this.totalTransferredTaxes = totalTransferredTaxes;
+    }
+
+    /**
+     * @return Total de impuestos retenidos, en la moneda de la factura, con los impuestos locales; 0 en pagos y
+     * nómina. Llega al crear y en {@code getById}. Solo lectura.
+     */
+    public BigDecimal getTotalWithheldTaxes() {
+        return totalWithheldTaxes;
+    }
+
+    /**
+     * @param totalWithheldTaxes Total de impuestos retenidos. Lo asigna el API; al crear no se envía.
+     */
+    public void setTotalWithheldTaxes(BigDecimal totalWithheldTaxes) {
+        this.totalWithheldTaxes = totalWithheldTaxes;
+    }
+
+    /**
+     * @return Total de impuestos federales trasladados. Solo llega en {@code getById(id, true)}; sin detalles y al
+     * crear es null. Solo lectura.
+     */
+    public BigDecimal getTotalFederalTransferredTaxes() {
+        return totalFederalTransferredTaxes;
+    }
+
+    /**
+     * @param totalFederalTransferredTaxes Total de impuestos federales trasladados. Lo asigna el API; al crear no se
+     * envía.
+     */
+    public void setTotalFederalTransferredTaxes(BigDecimal totalFederalTransferredTaxes) {
+        this.totalFederalTransferredTaxes = totalFederalTransferredTaxes;
+    }
+
+    /**
+     * @return Total de impuestos federales retenidos. Solo llega en {@code getById(id, true)}; sin detalles y al crear
+     * es null. Solo lectura.
+     */
+    public BigDecimal getTotalFederalWithheldTaxes() {
+        return totalFederalWithheldTaxes;
+    }
+
+    /**
+     * @param totalFederalWithheldTaxes Total de impuestos federales retenidos. Lo asigna el API; al crear no se envía.
+     */
+    public void setTotalFederalWithheldTaxes(BigDecimal totalFederalWithheldTaxes) {
+        this.totalFederalWithheldTaxes = totalFederalWithheldTaxes;
+    }
+
+    /**
+     * @return Total de impuestos locales trasladados. Solo llega en {@code getById(id, true)}; sin detalles y al crear
+     * es null. Solo lectura.
+     */
+    public BigDecimal getTotalLocalTransferredTaxes() {
+        return totalLocalTransferredTaxes;
+    }
+
+    /**
+     * @param totalLocalTransferredTaxes Total de impuestos locales trasladados. Lo asigna el API; al crear no se envía.
+     */
+    public void setTotalLocalTransferredTaxes(BigDecimal totalLocalTransferredTaxes) {
+        this.totalLocalTransferredTaxes = totalLocalTransferredTaxes;
+    }
+
+    /**
+     * @return Total de impuestos locales retenidos. Solo llega en {@code getById(id, true)}; sin detalles y al crear es
+     * null. Solo lectura.
+     */
+    public BigDecimal getTotalLocalWithheldTaxes() {
+        return totalLocalWithheldTaxes;
+    }
+
+    /**
+     * @param totalLocalWithheldTaxes Total de impuestos locales retenidos. Lo asigna el API; al crear no se envía.
+     */
+    public void setTotalLocalWithheldTaxes(BigDecimal totalLocalWithheldTaxes) {
+        this.totalLocalWithheldTaxes = totalLocalWithheldTaxes;
+    }
+
+    /**
+     * @return Impuestos locales timbrados ({@code taxName}, {@code taxRate} en porcentaje, {@code taxAmount} y
+     * {@code taxFlagCode} T o R). Solo llega en {@code getById(id, true)}: vacía sin complemento de impuestos locales;
+     * sin detalles y al crear es null. Solo lectura.
+     */
+    public List<LocalTax> getLocalTaxes() {
+        return localTaxes;
+    }
+
+    /**
+     * @param localTaxes Impuestos locales timbrados. Los asigna el API; al crear no se envían (los impuestos locales de
+     * la factura van en el complemento).
+     */
+    public void setLocalTaxes(List<LocalTax> localTaxes) {
+        this.localTaxes = localTaxes;
     }
 
 
@@ -447,5 +570,19 @@ public class Invoice extends BaseDto{
 
     public void setPaymentConditions(String paymentConditions) {
         this.paymentConditions = paymentConditions;
+    }
+
+    /**
+     * @return ID del tenant al que pertenece la factura. Solo lectura.
+     */
+    public String getTenantId() {
+        return tenantId;
+    }
+
+    /**
+     * @param tenantId ID del tenant al que pertenece la factura. Lo asigna el API.
+     */
+    public void setTenantId(String tenantId) {
+        this.tenantId = tenantId;
     }
 }

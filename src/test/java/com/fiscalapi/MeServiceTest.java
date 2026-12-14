@@ -23,7 +23,8 @@ class MeServiceTest {
 
     private static final String ME_BODY = ("{'data':{'id':'78d380fd-1b69-4e3c-8bc0-4f57737f7d5f',"
             + "'legalName':'KARLA FUENTE NOLASCO','tin':'FUNK671228PH6','email':'persona@example.com',"
-            + "'tenantId':'102e5f13-e114-41dd-bea7-507fce177281','environment':'Test','isOwner':true,"
+            + "'tenantId':'102e5f13-e114-41dd-bea7-507fce177281','tenantName':'Escuela Kemper Urgate',"
+            + "'ownerName':'KARLA FUENTE NOLASCO','environment':'Test','isOwner':true,"
             + "'features':{'isOwner':true,'roles':['Owner'],'permissions':['Invoices.Read','Invoices.Issue'],"
             + "'denied':{'Tickets.Create':{'missingFeatures':['auto_cfdi']}},"
             + "'features':{'emision_cfdi':{'values':{}},'descarga_cfdi':{'values':{'seats':2}}},"
@@ -71,6 +72,8 @@ class MeServiceTest {
         assertEquals("FUNK671228PH6", info.getTin());
         assertEquals("persona@example.com", info.getEmail());
         assertEquals("102e5f13-e114-41dd-bea7-507fce177281", info.getTenantId());
+        assertEquals("Escuela Kemper Urgate", info.getTenantName());
+        assertEquals("KARLA FUENTE NOLASCO", info.getOwnerName());
         assertEquals("Test", info.getEnvironment());
         assertEquals(Boolean.TRUE, info.getIsOwner());
 
@@ -97,5 +100,16 @@ class MeServiceTest {
         assertEquals(Integer.valueOf(7), balances.get(0).getAvailable());
         assertEquals(Integer.valueOf(2), balances.get(1).getCreditType());
         assertEquals(Integer.valueOf(3), balances.get(1).getAvailable());
+    }
+
+    @Test
+    void getReadsTheTenantAndOwnerNamesOfTheRealResponse() {
+        api.respondWith(FakeApi.readFixture("me-context.json"));
+
+        MeInfo info = me.get().getData();
+
+        assertEquals("3f1c2a7e-5b4d-4e6f-9a8b-0c1d2e3f4a5b", info.getTenantId());
+        assertEquals("ESCUELA KEMPER URGATE", info.getTenantName());
+        assertEquals("ESCUELA KEMPER URGATE", info.getOwnerName());
     }
 }

@@ -15,6 +15,8 @@ public class MeInfo extends SerializableDto {
     private String tin;
     private String email;
     private String tenantId;
+    private String tenantName;
+    private String ownerName;
     private String environment;
     private Boolean isOwner;
     private PersonFeatures features;
@@ -73,6 +75,28 @@ public class MeInfo extends SerializableDto {
 
     public void setTenantId(String tenantId) {
         this.tenantId = tenantId;
+    }
+
+    /**
+     * @return Nombre del tenant; al suplantar, el del tenant suplantado
+     */
+    public String getTenantName() {
+        return tenantName;
+    }
+
+    public void setTenantName(String tenantName) {
+        this.tenantName = tenantName;
+    }
+
+    /**
+     * @return Nombre o razón social del owner del tenant; null si el tenant no tiene owner
+     */
+    public String getOwnerName() {
+        return ownerName;
+    }
+
+    public void setOwnerName(String ownerName) {
+        this.ownerName = ownerName;
     }
 
     /**
