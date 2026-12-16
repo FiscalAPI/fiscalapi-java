@@ -15,5 +15,7 @@ public interface IFiscalApiClient {
     ITicketService getTicketService();
     IManifestService getManifestService();
     IMeService getMeService();
+    IReportRuleService getReportRuleService();
+    IReportService getReportService();
     // ... etc
 }

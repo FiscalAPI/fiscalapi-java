@@ -22,6 +22,8 @@ public class FiscalApiClient implements IFiscalApiClient {
     private final IManifestService manifestService;
     private final ITicketService ticketService;
     private final IMeService meService;
+    private final IReportRuleService reportRuleService;
+    private final IReportService reportService;
 
     private FiscalApiClient(FiscalApiSettings settings) {
         validateSettings(settings);
@@ -45,6 +47,8 @@ public class FiscalApiClient implements IFiscalApiClient {
         this.manifestService = new ManifestService(httpClient, settings);
         this.ticketService = new TicketService(httpClient, settings);
         this.meService = new MeService(httpClient, settings);
+        this.reportRuleService = new ReportRuleService(httpClient, settings);
+        this.reportService = new ReportService(httpClient, settings);
 
         // ...
     }
@@ -86,6 +90,16 @@ public class FiscalApiClient implements IFiscalApiClient {
     @Override
     public IDownloadCatalogService getDownloadCatalogService() {
         return downloadCatalogService;
+    }
+
+    @Override
+    public IReportRuleService getReportRuleService() {
+        return reportRuleService;
+    }
+
+    @Override
+    public IReportService getReportService() {
+        return reportService;
     }
 
     @Override

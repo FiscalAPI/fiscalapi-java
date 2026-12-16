@@ -2966,6 +2966,47 @@ public class Examples {
         // ApiResponse<Boolean> apiResponse = client.getDownloadRuleService().delete("ac1ae13b-74e3-4774-90eb-3a050c9841d8");
         // System.out.println(apiResponse);
 
+        //region Reglas de reporte
+        // Listar reglas de reporte (sin paginar)
+        // ApiResponse<List<ReportRule>> apiResponse = client.getReportRuleService().getList();
+        // System.out.println(apiResponse);
+
+        // Obtener regla de reporte por ID
+        // ApiResponse<ReportRule> apiResponse = client.getReportRuleService().getById("38b64b6d-1066-4db6-a08e-1e268cbf49c1");
+        // System.out.println(apiResponse);
+
+        // Crear regla de reporte para un RFC emisor
+        // ReportRule rule = new ReportRule();
+        // rule.setTin("EKU9003173C9");
+        // rule.setBase64Logo("<LOGO_PNG_O_JPEG_EN_BASE64>");
+        // rule.setBandColor("#E01B84");
+        // rule.setFontColor("#FFFFFF");
+        // ApiResponse<String> apiResponse = client.getReportRuleService().create(rule);
+        // System.out.println(apiResponse);
+
+        // Actualizar regla de reporte (el id de la regla es el de la ruta)
+        // ReportRule rule = new ReportRule();
+        // rule.setTin("EKU9003173C9");
+        // rule.setBase64Logo("<LOGO_PNG_O_JPEG_EN_BASE64>");
+        // rule.setBandColor("#E01B84");
+        // rule.setFontColor("#FFFFFF");
+        // rule.setIncomeReportId("SYS-REPORT-0001");
+        // rule.setCreditNoteReportId("SYS-REPORT-0002");
+        // rule.setPaymentReportId("SYS-REPORT-0003");
+        // rule.setPayrollReportId("SYS-REPORT-0004");
+        // rule.setTransportationReportId("SYS-REPORT-0005");
+        // ApiResponse<Boolean> apiResponse = client.getReportRuleService().update("38b64b6d-1066-4db6-a08e-1e268cbf49c1", rule);
+        // System.out.println(apiResponse);
+
+        // Eliminar regla de reporte
+        // ApiResponse<Boolean> apiResponse = client.getReportRuleService().delete("38b64b6d-1066-4db6-a08e-1e268cbf49c1");
+        // System.out.println(apiResponse);
+
+        // Listar reportes disponibles para los campos *ReportId de una regla
+        // ApiResponse<List<Report>> apiResponse = client.getReportService().getList();
+        // System.out.println(apiResponse);
+        //endregion
+
         // ---------------Solicitudes de descarga masiva -----------------------
 
         // Obtener lista paginada de solicitudes de descarga masiva

@@ -2,6 +2,13 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.486] - 2026-12-16
+
+### Agregado
+
+- `getReportRuleService()` (`IReportRuleService`): reglas de reporte del logo, los colores y los reportes del PDF de los CFDI, de un RFC emisor o de toda la cuenta. `getList()` (sin paginar), `getById(id)`, `create(rule)` (devuelve el id de la regla), `update(id, rule)` y `delete(id)` (devuelven `Boolean`). Una misma `ReportRule` sirve para leer, crear y actualizar; `getTenantId()` es de solo lectura.
+- `getReportService()` (`IReportService`): `getList()` devuelve los reportes que una regla puede usar en sus campos `*ReportId`, primero los del sistema y después los del tenant (`Report` con `getCategory()`: `System` o `Custom`).
+
 ## [4.0.484] - 2026-12-10
 
 ### Agregado
