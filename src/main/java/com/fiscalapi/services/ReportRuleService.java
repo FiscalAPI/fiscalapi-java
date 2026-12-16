@@ -6,6 +6,9 @@ import com.fiscalapi.common.ApiResponse;
 import com.fiscalapi.common.FiscalApiSettings;
 import com.fiscalapi.models.reporting.ReportRule;
 
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 /**
@@ -77,10 +80,19 @@ public class ReportRuleService implements IReportRuleService {
                 .append(resourcePath);
 
         if (path != null && !path.isEmpty()) {
-            fullUrl.append("/").append(path);
+            fullUrl.append("/").append(encodePathSegment(path));
         }
 
         return fullUrl.toString();
+    }
+
+    // Escapa el id para que un "/" o ".." no saque la petición del recurso; URLEncoder es de formularios, de ahí el "+".
+    private static String encodePathSegment(String value) {
+        try {
+            return URLEncoder.encode(value, StandardCharsets.UTF_8.name()).replace("+", "%20");
+        } catch (UnsupportedEncodingException e) {
+            throw new IllegalStateException("UTF-8 no está disponible", e);
+        }
     }
 
     private void validateId(String id) {

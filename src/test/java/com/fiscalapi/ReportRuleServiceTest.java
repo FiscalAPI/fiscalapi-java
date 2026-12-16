@@ -110,6 +110,19 @@ class ReportRuleServiceTest {
     }
 
     @Test
+    void getByIdAndDeleteEscapeTheIdSoItCannotLeaveTheRulesPath() {
+        String escapedUrl = FakeApi.BASE_URL + "/api/v4/reportrules/..%2Fapikeys%2Fabc";
+        api.respondWith("{\"data\":" + RULE_JSON + ",\"succeeded\":true,\"httpStatusCode\":200}");
+        rules.getById("../apikeys/abc");
+        api.respondWith("{\"data\":true,\"succeeded\":true,\"httpStatusCode\":200}");
+        rules.delete("../apikeys/abc");
+
+        assertEquals(2, api.requests().size());
+        assertEquals(escapedUrl, api.requests().get(0).url);
+        assertEquals(escapedUrl, api.requests().get(1).url);
+    }
+
+    @Test
     void anEmptyIdIsRejectedBeforeAnyRequest() {
         assertThrows(IllegalArgumentException.class, () -> rules.getById(" "));
         assertThrows(IllegalArgumentException.class, () -> rules.delete(null));
