@@ -42,6 +42,10 @@ public class Person extends BaseDto {
     private List<CreditBalance> balances;
     private Boolean isOwner;
     private LocalDateTime validTo;
+    private String billingSchemeId;
+    private CatalogDto billingScheme;
+    private String paymentTermId;
+    private CatalogDto paymentTerm;
 
     public String getLegalName() {
         return legalName;
@@ -391,5 +395,82 @@ public class Person extends BaseDto {
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     public void setValidTo(LocalDateTime validTo) {
         this.validTo = validTo;
+    }
+
+    /**
+     * Esquema de cobro de la persona, "Prepaid" o "PayAsYouGo". Es de solo lectura: la asigna el API.
+     *
+     * @return El id del esquema de cobro, o null
+     */
+    public String getBillingSchemeId() {
+        return billingSchemeId;
+    }
+
+    /**
+     * Es de solo lectura: se puebla al deserializar la respuesta y no se envía en las peticiones.
+     *
+     * @param billingSchemeId Id del esquema de cobro recibido en la respuesta
+     */
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    public void setBillingSchemeId(String billingSchemeId) {
+        this.billingSchemeId = billingSchemeId;
+    }
+
+    /**
+     * Catálogo del esquema de cobro. Es de solo lectura: lo asigna el API.
+     *
+     * @return El esquema de cobro, o null
+     */
+    public CatalogDto getBillingScheme() {
+        return billingScheme;
+    }
+
+    /**
+     * Es de solo lectura: se puebla al deserializar la respuesta y no se envía en las peticiones.
+     *
+     * @param billingScheme Catálogo del esquema de cobro recibido en la respuesta
+     */
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    public void setBillingScheme(CatalogDto billingScheme) {
+        this.billingScheme = billingScheme;
+    }
+
+    /**
+     * Plazo de pago de la persona, p. ej. "30". Puede ser null. Es de solo lectura: la asigna el API.
+     *
+     * @return El id del plazo de pago, o null
+     */
+    public String getPaymentTermId() {
+        return paymentTermId;
+    }
+
+    /**
+     * Es de solo lectura: se puebla al deserializar la respuesta y no se envía en las peticiones.
+     *
+     * @param paymentTermId Id del plazo de pago recibido en la respuesta
+     */
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    public void setPaymentTermId(String paymentTermId) {
+        this.paymentTermId = paymentTermId;
+    }
+
+    /**
+     * Catálogo del plazo de pago, p. ej. {id: "30", description: "30 días"}. Puede ser null. Es de solo lectura: la asigna
+     * el API.
+     *
+     * @return El plazo de pago, o null
+     */
+    public CatalogDto getPaymentTerm() {
+        return paymentTerm;
+    }
+
+    /**
+     * Es de solo lectura: se puebla al deserializar la respuesta y no se envía en las peticiones.
+     *
+     * @param paymentTerm Catálogo del plazo de pago recibido en la respuesta
+     */
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    public void setPaymentTerm(CatalogDto paymentTerm) {
+        this.paymentTerm = paymentTerm;
     }
 }

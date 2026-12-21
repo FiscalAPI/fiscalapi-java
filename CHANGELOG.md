@@ -2,6 +2,12 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.492] - 2026-12-20
+
+### Agregado
+
+- `Person.getBillingSchemeId()` y `Person.getBillingScheme()` (esquema de cobro, `Prepaid` o `PayAsYouGo`) y `Person.getPaymentTermId()` y `Person.getPaymentTerm()` (plazo de pago, p. ej. `30`; pueden ser `null`). Son de solo lectura: llegan en `getPersonService().getById()`, `getList()` y en las respuestas de crear y actualizar persona. El API los asigna y no se envían en las peticiones.
+
 ## [4.0.486] - 2026-12-16
 
 ### Agregado
