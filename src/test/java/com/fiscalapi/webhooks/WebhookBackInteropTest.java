@@ -56,6 +56,21 @@ class WebhookBackInteropTest {
             + CREDIT_BALANCE_OWNER_ID + "\",\"type\":\"person\",\"url\":\"/api/v4/people/" + CREDIT_BALANCE_OWNER_ID
             + "\"},\"status\":\"critical\",\"previousStatus\":\"low\",\"reason\":null,\"creditType\":\"stamp\"}}";
 
+    // Los sobres del pago por uso: la orden en usage_order.* y el owner del tenant en billing_scheme.*.
+    private static final String USAGE_ORDER_ID = "7e1d2c3b-0000-4000-8000-0000000000d4";
+
+    private static final String PAID_USAGE_ORDER_BODY = "{\"id\":\"" + EVENT_ID + "\",\"type\":\"usage_order.paid\","
+            + "\"createdAt\":\"2026-10-12T18:47:53Z\",\"personId\":\"" + PERSON_ID + "\",\"data\":{\"relatedObject\":"
+            + "{\"id\":\"" + USAGE_ORDER_ID + "\",\"type\":\"usage_order\",\"url\":\"/api/v4/pay-as-you-go/orders/"
+            + USAGE_ORDER_ID + "\"},\"status\":\"paid\",\"previousStatus\":\"open\",\"reason\":\"automaticCharge\","
+            + "\"creditType\":null}}";
+
+    private static final String PREPAID_BILLING_SCHEME_BODY = "{\"id\":\"" + EVENT_ID + "\","
+            + "\"type\":\"billing_scheme.prepaid\",\"createdAt\":\"2026-10-12T18:47:53Z\",\"personId\":\"" + PERSON_ID
+            + "\",\"data\":{\"relatedObject\":{\"id\":\"" + PERSON_ID + "\",\"type\":\"person\",\"url\":\"/api/v4/people/"
+            + PERSON_ID + "\"},\"status\":\"Prepaid\",\"previousStatus\":\"PayAsYouGo\",\"reason\":\"overdue\","
+            + "\"creditType\":null}}";
+
     // El sobre de "Enviar prueba" del back (POST /api/v4/webhooks/{id}/test): el recurso es el webhook mismo.
     private static final String WEBHOOK_TEST_BODY = "{\"id\":\"" + EVENT_ID + "\",\"type\":\"webhook.test\","
             + "\"createdAt\":\"2026-10-12T18:47:53Z\",\"personId\":null,\"data\":{\"relatedObject\":{\"id\":\""
@@ -103,6 +118,42 @@ class WebhookBackInteropTest {
         assertEquals("person", event.getData().getRelatedObject().getType());
         assertEquals(CREDIT_BALANCE_OWNER_ID, event.getData().getRelatedObject().getId());
         assertEquals("/api/v4/people/" + CREDIT_BALANCE_OWNER_ID, event.getData().getRelatedObject().getUrl());
+    }
+
+    @Test
+    void aUsageOrderEventReadsTheOrderItsStatusesAndThePaymentReason() {
+        String secret = BackWebhookSigner.generateSecret();
+        Map<String, String> headers = BackWebhookSigner.headers(EVENT_ID, TIMESTAMP, PAID_USAGE_ORDER_BODY, secret);
+
+        WebhookEvent event = verify(headers, PAID_USAGE_ORDER_BODY, secret);
+
+        assertEquals(WebhookEventTypes.USAGE_ORDER_PAID, event.getType());
+        assertEquals(PERSON_ID, event.getPersonId());
+        assertEquals(USAGE_ORDER_ID, event.getData().getRelatedObject().getId());
+        assertEquals("usage_order", event.getData().getRelatedObject().getType());
+        assertEquals("/api/v4/pay-as-you-go/orders/" + USAGE_ORDER_ID, event.getData().getRelatedObject().getUrl());
+        assertEquals("paid", event.getData().getStatus());
+        assertEquals("open", event.getData().getPreviousStatus());
+        assertEquals("automaticCharge", event.getData().getReason());
+        assertNull(event.getData().getCreditType());
+    }
+
+    @Test
+    void aBillingSchemeEventReadsTheOwnerTheSchemesAndTheReason() {
+        String secret = BackWebhookSigner.generateSecret();
+        Map<String, String> headers = BackWebhookSigner.headers(EVENT_ID, TIMESTAMP, PREPAID_BILLING_SCHEME_BODY,
+                secret);
+
+        WebhookEvent event = verify(headers, PREPAID_BILLING_SCHEME_BODY, secret);
+
+        assertEquals(WebhookEventTypes.BILLING_SCHEME_PREPAID, event.getType());
+        assertEquals(PERSON_ID, event.getPersonId());
+        assertEquals(PERSON_ID, event.getData().getRelatedObject().getId());
+        assertEquals("person", event.getData().getRelatedObject().getType());
+        assertEquals("/api/v4/people/" + PERSON_ID, event.getData().getRelatedObject().getUrl());
+        assertEquals("Prepaid", event.getData().getStatus());
+        assertEquals("PayAsYouGo", event.getData().getPreviousStatus());
+        assertEquals("overdue", event.getData().getReason());
     }
 
     @Test
@@ -193,6 +244,12 @@ class WebhookBackInteropTest {
         assertEquals("credit_balance.low", WebhookEventTypes.CREDIT_BALANCE_LOW);
         assertEquals("credit_balance.critical", WebhookEventTypes.CREDIT_BALANCE_CRITICAL);
         assertEquals("credit_balance.depleted", WebhookEventTypes.CREDIT_BALANCE_DEPLETED);
+        assertEquals("usage_order.open", WebhookEventTypes.USAGE_ORDER_OPEN);
+        assertEquals("usage_order.paid", WebhookEventTypes.USAGE_ORDER_PAID);
+        assertEquals("usage_order.waived", WebhookEventTypes.USAGE_ORDER_WAIVED);
+        assertEquals("usage_order.uncollectible", WebhookEventTypes.USAGE_ORDER_UNCOLLECTIBLE);
+        assertEquals("billing_scheme.pay_as_you_go", WebhookEventTypes.BILLING_SCHEME_PAY_AS_YOU_GO);
+        assertEquals("billing_scheme.prepaid", WebhookEventTypes.BILLING_SCHEME_PREPAID);
     }
 
     private static WebhookEvent verify(Map<String, String> headers, String body, String secret) {

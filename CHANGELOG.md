@@ -2,6 +2,16 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.492] - 2026-12-20
+
+### Agregado
+
+- `Person.getBillingSchemeId()` y `Person.getBillingScheme()` (esquema de cobro, `Prepaid` o `PayAsYouGo`) y `Person.getPaymentTermId()` y `Person.getPaymentTerm()` (plazo de pago, p. ej. `30`; pueden ser `null`). Son de solo lectura: llegan en `getPersonService().getById()`, `getList()` y en las respuestas de crear y actualizar persona. El API los asigna y no se envían en las peticiones.
+- Eventos de webhook del pago por uso: `WebhookEventTypes.USAGE_ORDER_OPEN` (`usage_order.open`), `USAGE_ORDER_PAID` (`usage_order.paid`), `USAGE_ORDER_WAIVED` (`usage_order.waived`) y `USAGE_ORDER_UNCOLLECTIBLE` (`usage_order.uncollectible`), con `getStatus()` y `getPreviousStatus()` en `open`, `paid`, `waived` o `uncollectible`; y `BILLING_SCHEME_PAY_AS_YOU_GO` (`billing_scheme.pay_as_you_go`) y `BILLING_SCHEME_PREPAID` (`billing_scheme.prepaid`), con `getStatus()` y `getPreviousStatus()` en `Prepaid` o `PayAsYouGo`.
+- `WebhookEventData.getReason()` en `usage_order.paid` es `automaticCharge` o `checkout`, y en `billing_scheme.*` es `accepted`, `restored`, `overdue`, `uncollectible` o `ended`.
+- `WebhookRelatedObject.getType()` puede ser `usage_order` (url `/api/v4/pay-as-you-go/orders/{id}`) en los eventos `usage_order.*`; en `billing_scheme.*` es `person`, el owner del tenant.
+- Los seis son de selección explícita: un webhook suscrito a `*` no los recibe; hay que listarlos en sus eventos.
+
 ## [4.0.486] - 2026-12-16
 
 ### Agregado

@@ -48,7 +48,12 @@ public class WebhookEventData extends SerializableDto {
         this.previousStatus = previousStatus;
     }
 
-    /** @return Por qué no procedió la cancelación ({@code invoice.cancellation_rejected}); null en los demás eventos */
+    /**
+     * @return El motivo del cambio; null en los demás eventos. En {@code invoice.cancellation_rejected}, por qué no
+     * procedió la cancelación. En {@code usage_order.paid}, la vía del pago: {@code automaticCharge} o {@code checkout}.
+     * En {@code billing_scheme.*}, por qué cambió el esquema: {@code accepted}, {@code restored}, {@code overdue},
+     * {@code uncollectible} o {@code ended}
+     */
     public String getReason() {
         return reason;
     }
