@@ -237,6 +237,7 @@ class WebhookBackInteropTest {
         assertEquals("invoice.cancellation_requested", WebhookEventTypes.INVOICE_CANCELLATION_REQUESTED);
         assertEquals("invoice.canceled", WebhookEventTypes.INVOICE_CANCELED);
         assertEquals("invoice.cancellation_rejected", WebhookEventTypes.INVOICE_CANCELLATION_REJECTED);
+        assertEquals("invoice.recovered", WebhookEventTypes.INVOICE_RECOVERED);
         assertEquals("download_request.completed", WebhookEventTypes.DOWNLOAD_REQUEST_COMPLETED);
         assertEquals("download_request.abandoned", WebhookEventTypes.DOWNLOAD_REQUEST_ABANDONED);
         assertEquals("download_rule.suspended", WebhookEventTypes.DOWNLOAD_RULE_SUSPENDED);
