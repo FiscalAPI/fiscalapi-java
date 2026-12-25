@@ -84,18 +84,18 @@ Compatible con múltiples versiones de Java (desde **Java 8** en adelante)
 <dependency>
     <groupId>com.fiscalapi</groupId>
     <artifactId>fiscalapi</artifactId>
-    <version>4.0.492</version>
+    <version>4.0.498</version>
 </dependency>
 ```
 
 **Gradle (Groovy)**:
 ```groovy
-implementation 'com.fiscalapi:fiscalapi:4.0.492'
+implementation 'com.fiscalapi:fiscalapi:4.0.498'
 ```
 
 **Gradle (Kotlin)**:
 ```kotlin
-implementation("com.fiscalapi:fiscalapi:4.0.492")
+implementation("com.fiscalapi:fiscalapi:4.0.498")
 ```
 
 Para más información, consulta [Snippets en Maven Central](https://central.sonatype.com/artifact/com.fiscalapi/fiscalapi).
@@ -259,7 +259,7 @@ ApiResponse<Invoice> apiResponseInvoice = client.getInvoiceService().create(invo
 System.out.println(apiResponseInvoice);
 ```
 
-Para reintentos seguros, pasa tu propia `Idempotency-Key` (hasta 64 caracteres ASCII visibles, sin espacios): repetir la misma petición con la misma llave de idempotencia dentro de 24 horas devuelve la respuesta original en lugar de crear otra factura. El SDK no genera la llave de idempotencia ni reintenta por su cuenta, pero OkHttp reintenta por fallas de conexión (`retryOnConnectionFailure`) y la llave de idempotencia hace seguros esos reintentos.
+Para reintentos seguros, pasa tu propia `Idempotency-Key` (hasta 64 caracteres ASCII visibles, sin espacios): repetir la misma petición con la misma llave de idempotencia dentro de 24 horas devuelve la respuesta original en lugar de crear otra factura. Si un 500 dice que no se recibió a tiempo la confirmación del timbrado, repite la misma petición con la misma llave cada minuto: responde 409 durante la verificación y después la factura, o la emite de nuevo si no se timbró. No uses una llave nueva. El SDK no genera la llave de idempotencia ni reintenta por su cuenta, pero OkHttp reintenta por fallas de conexión (`retryOnConnectionFailure`) y la llave de idempotencia hace seguros esos reintentos.
 
 ```java
 // Con la misma llave de idempotencia, repetir esta llamada devuelve la respuesta original
