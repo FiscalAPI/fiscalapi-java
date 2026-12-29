@@ -2,6 +2,21 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [Sin publicar]
+
+### Cambios incompatibles (BREAKING)
+
+- API, crear factura (`POST /api/v4/invoices`) y calcular importes (`POST /api/v4/invoices/calculate`): con una moneda distinta de `MXN` y `XXX`, `exchangeRate` es obligatorio; si falta, responde 400 de validación. En `USD` tampoco puede valer 1. Aplica al tipo de cambio de la factura, con `currencyCode`, y al del complemento de pago, con la moneda del pago. Con `MXN` y `XXX` puede omitirse. Para migrar, envía el tipo de cambio del día de la operación.
+- API, complemento de pago: los cuatro datos del comprobante SPEI (`paymentTypeCode`, `base64PaymentCertificate`, `paymentOriginalString` y `signatureValue` de `InvoicePayment`) van juntos o no van. Si llegan incompletos o no son válidos, la factura responde 400 de validación. `paymentTypeCode` es `01`; el certificado y el sello van en base64, y la cadena original, de 1 a 8,192 caracteres.
+
+### Agregado
+
+- `InvoicePayment`: `getPaymentTypeCode()`, `getBase64PaymentCertificate()`, `getPaymentOriginalString()` y `getSignatureValue()`, con sus setters (`String`, opcionales), los datos del comprobante SPEI del pago (TipoCadPago, CertPago, CadPago y SelloPago). Sin asignarlos, no se envían.
+
+### Documentación
+
+- Los ejemplos de Comercio Exterior en `USD` envían `exchangeRate`, con el mismo valor que `tipoCambioUSD`.
+
 ## [4.0.498] - 2026-12-24
 
 ### Agregado

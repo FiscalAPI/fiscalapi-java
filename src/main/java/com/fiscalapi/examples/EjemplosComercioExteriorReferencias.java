@@ -92,7 +92,7 @@ public class EjemplosComercioExteriorReferencias {
     // Tipo de cambio del dolar publicado en el DOF para la fecha del comprobante. El SAT lo valida
     // (CCE121) y el mensaje de error indica el valor esperado, asi que hay que actualizarlo al dia
     // en que se ejecute el ejemplo.
-    private static final BigDecimal TIPO_CAMBIO_USD = new BigDecimal("16.9722");
+    private static final BigDecimal TIPO_CAMBIO_USD = new BigDecimal("19.9072");
 
     // El complemento solo admite comprobantes emitidos dentro de las ultimas 72 horas (CCE121).
     private static final LocalDateTime FECHA = LocalDateTime.now();
@@ -128,6 +128,7 @@ public class EjemplosComercioExteriorReferencias {
         invoice.setPaymentFormCode("99");
         invoice.setPaymentMethodCode("PUE");
         invoice.setCurrencyCode("USD");
+        invoice.setExchangeRate(TIPO_CAMBIO_USD);
         invoice.setTypeCode("I");
         invoice.setExpeditionZipCode("42501");
         invoice.setSeries("Serie");
@@ -394,8 +395,8 @@ public class EjemplosComercioExteriorReferencias {
         mercancia.setFraccionArancelariaId("2402200100");
         mercancia.setCantidadAduana(new BigDecimal("2.00"));
         mercancia.setUnidadAduanaId("01");
-        mercancia.setValorUnitarioAduana(new BigDecimal("11.74"));
-        mercancia.setValorDolares(new BigDecimal("23.47"));
+        mercancia.setValorUnitarioAduana(new BigDecimal("10.05"));
+        mercancia.setValorDolares(new BigDecimal("20.09"));
         mercancias.add(mercancia);
 
         comercioExterior.setMercancias(mercancias);
@@ -504,6 +505,7 @@ public class EjemplosComercioExteriorReferencias {
         invoice.setPaymentFormCode("99");
         invoice.setPaymentMethodCode("PPD");
         invoice.setCurrencyCode("USD");
+        invoice.setExchangeRate(TIPO_CAMBIO_USD);
         invoice.setTypeCode("I");
         invoice.setExpeditionZipCode("42501");
         invoice.setSeries("Serie");
@@ -586,6 +588,7 @@ public class EjemplosComercioExteriorReferencias {
         invoice.setPaymentFormCode("99");
         invoice.setPaymentMethodCode("PPD");
         invoice.setCurrencyCode("USD");
+        invoice.setExchangeRate(TIPO_CAMBIO_USD);
         invoice.setTypeCode("I");
         invoice.setExpeditionZipCode("42501");
         invoice.setSeries("Serie");
@@ -869,6 +872,7 @@ public class EjemplosComercioExteriorReferencias {
         Invoice invoice = new Invoice();
         invoice.setVersionCode("4.0");
         invoice.setCurrencyCode("USD");
+        invoice.setExchangeRate(TIPO_CAMBIO_USD);
         invoice.setTypeCode("T");
         invoice.setExpeditionZipCode("42501");
         invoice.setSeries("Serie");
@@ -976,6 +980,7 @@ public class EjemplosComercioExteriorReferencias {
         Invoice invoice = new Invoice();
         invoice.setVersionCode("4.0");
         invoice.setCurrencyCode("USD");
+        invoice.setExchangeRate(TIPO_CAMBIO_USD);
         invoice.setTypeCode("T");
         invoice.setExpeditionZipCode("42501");
         invoice.setSeries("Serie");
@@ -1056,6 +1061,7 @@ public class EjemplosComercioExteriorReferencias {
         invoice.setPaymentFormCode("99");
         invoice.setPaymentMethodCode("PPD");
         invoice.setCurrencyCode("USD");
+        invoice.setExchangeRate(TIPO_CAMBIO_USD);
         invoice.setTypeCode("I");
         invoice.setExpeditionZipCode("42501");
         invoice.setSeries("Serie");

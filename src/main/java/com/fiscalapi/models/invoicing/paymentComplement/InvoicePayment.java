@@ -29,6 +29,11 @@ public class InvoicePayment {
     private String targetBankAccount;
     // Obligatorio cuando sourceBankTin es XEXX010101000 (NomBancoOrdExt).
     private String foreignBankName;
+    // Datos del comprobante SPEI (TipoCadPago, CertPago, CadPago y SelloPago): los cuatro o ninguno.
+    private String paymentTypeCode;
+    private String base64PaymentCertificate;
+    private String paymentOriginalString;
+    private String signatureValue;
     private List<PaidInvoice> paidInvoices;
 
 
@@ -87,9 +92,15 @@ public class InvoicePayment {
     public void setCurrencyCode(String currencyCode) {
         this.currencyCode = currencyCode;
     }
+    /**
+     * @return Tipo de cambio de la moneda del pago a MXN; null si no se asignó
+     */
     public BigDecimal getExchangeRate() {
         return exchangeRate;
     }
+    /**
+     * @param exchangeRate Tipo de cambio de la moneda del pago a MXN. Obligatorio con una moneda distinta de MXN; con MXN puede omitirse
+     */
     public void setExchangeRate(BigDecimal exchangeRate) {
         this.exchangeRate = exchangeRate;
     }
@@ -128,6 +139,42 @@ public class InvoicePayment {
     }
     public void setForeignBankName(String foreignBankName) {
         this.foreignBankName = foreignBankName;
+    }
+    /**
+     * @return Tipo de cadena de pago (TipoCadPago): "01", SPEI
+     */
+    public String getPaymentTypeCode() {
+        return paymentTypeCode;
+    }
+    public void setPaymentTypeCode(String paymentTypeCode) {
+        this.paymentTypeCode = paymentTypeCode;
+    }
+    /**
+     * @return Certificado del comprobante de pago, en base64 (CertPago)
+     */
+    public String getBase64PaymentCertificate() {
+        return base64PaymentCertificate;
+    }
+    public void setBase64PaymentCertificate(String base64PaymentCertificate) {
+        this.base64PaymentCertificate = base64PaymentCertificate;
+    }
+    /**
+     * @return Cadena original del comprobante de pago (CadPago)
+     */
+    public String getPaymentOriginalString() {
+        return paymentOriginalString;
+    }
+    public void setPaymentOriginalString(String paymentOriginalString) {
+        this.paymentOriginalString = paymentOriginalString;
+    }
+    /**
+     * @return Sello digital del comprobante de pago, en base64 (SelloPago)
+     */
+    public String getSignatureValue() {
+        return signatureValue;
+    }
+    public void setSignatureValue(String signatureValue) {
+        this.signatureValue = signatureValue;
     }
     public List<PaidInvoice> getPaidInvoices() {
         return paidInvoices;

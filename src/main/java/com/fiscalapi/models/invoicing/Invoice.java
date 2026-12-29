@@ -437,7 +437,7 @@ public class Invoice extends BaseDto{
     }
 
     /**
-     * @param exchangeRate Tipo de cambio FIX (Si la moneda es MXN, el valor debe ser 1)
+     * @param exchangeRate Tipo de cambio. Obligatorio con una moneda distinta de MXN y XXX: el del día de la operación. Con MXN y XXX puede omitirse
      */
     public void setExchangeRate(BigDecimal exchangeRate) {
         this.exchangeRate = exchangeRate;

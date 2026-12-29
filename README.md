@@ -374,8 +374,8 @@ mercancia.setNoIdentificacion("131494-1055");
 mercancia.setFraccionArancelariaId("2402200100");
 mercancia.setCantidadAduana(new BigDecimal("2.00"));
 mercancia.setUnidadAduanaId("01");
-mercancia.setValorUnitarioAduana(new BigDecimal("11.74"));
-mercancia.setValorDolares(new BigDecimal("23.47"));
+mercancia.setValorUnitarioAduana(new BigDecimal("10.05"));
+mercancia.setValorDolares(new BigDecimal("20.09"));
 
 List<ComercioExteriorMercancia> mercancias = new ArrayList<ComercioExteriorMercancia>();
 mercancias.add(mercancia);
@@ -384,7 +384,7 @@ ComercioExterior comercioExterior = new ComercioExterior();
 comercioExterior.setClaveDePedimentoId("A1");
 comercioExterior.setCertificadoOrigen(0);
 comercioExterior.setIncotermId("FOB");
-comercioExterior.setTipoCambioUSD(new BigDecimal("17.4948")); // tipo de cambio DOF de la fecha
+comercioExterior.setTipoCambioUSD(new BigDecimal("19.9072")); // tipo de cambio DOF de la fecha
 comercioExterior.setEmisor(emisor);
 comercioExterior.setReceptor(receptor);
 comercioExterior.setMercancias(mercancias);
