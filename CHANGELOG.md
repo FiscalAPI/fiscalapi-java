@@ -2,6 +2,12 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.603] - 2026-12-29
+
+### Cambios incompatibles (BREAKING)
+
+- Se retiran `Invoice.getPayments()` y `Invoice.setPayments(...)`: la API no lee pagos en la raíz de la factura y responde 400 a una factura de pago que no trae `complement.payment`. Usa `Complement.setPayment(...)`, que recibe el mismo tipo (`InvoicePayment`), e `Invoice.setComplement(...)`.
+
 ## [4.0.601] - 2026-12-29
 
 ### Cambios incompatibles (BREAKING)

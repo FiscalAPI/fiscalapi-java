@@ -6,7 +6,6 @@ import com.fiscalapi.OptUtil;
 import com.fiscalapi.common.BaseDto;
 import com.fiscalapi.common.CatalogDto;
 import com.fiscalapi.models.invoicing.localTaxes.LocalTax;
-import com.fiscalapi.models.invoicing.paymentComplement.InvoicePayment;
 import com.fiscalapi.serialization.BigDecimalSerializer;
 
 import java.math.BigDecimal;
@@ -62,7 +61,6 @@ public class Invoice extends BaseDto{
     private List<InvoiceItem> items;
     private GlobalInformation globalInformation;
     private List<RelatedInvoice> relatedInvoices;
-    private List<InvoicePayment> payments;
     private Complement complement;
     private List<InvoiceResponse> responses;
 
@@ -518,20 +516,6 @@ public class Invoice extends BaseDto{
      */
     public CatalogDto getStatus() {
         return status;
-    }
-
-    /**
-     * @return Lista de pagos asociados a la factura
-     */
-    public List<InvoicePayment> getPayments() {
-        return payments;
-    }
-
-    /**
-     * @param payments Lista de pagos asociados a la factura
-     */
-    public void setPayments(List<InvoicePayment> payments) {
-        this.payments = payments;
     }
 
     /**

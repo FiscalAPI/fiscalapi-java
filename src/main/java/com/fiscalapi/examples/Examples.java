@@ -1104,7 +1104,6 @@ public class Examples {
     //    invoice.setRecipient(recipient);
 
     //    // Pagos
-    //    List<InvoicePayment> payments = new ArrayList<>();
     //    InvoicePayment payment = new InvoicePayment();
     //    payment.setPaymentDate(OptUtil.parseLocalDateTime("2024-06-03T14:44:56"));
     //    payment.setPaymentFormCode("28");
@@ -1207,7 +1206,6 @@ public class Examples {
     //    invoice.setItems(items);
 
     //    // Pagos
-    //    List<InvoicePayment> payments = new ArrayList<>();
     //    InvoicePayment payment = new InvoicePayment();
     //    payment.setPaymentDate(OptUtil.parseLocalDateTime("2024-06-03T14:44:56"));
     //    payment.setPaymentFormCode("28");
@@ -1328,7 +1326,6 @@ public class Examples {
     //    invoice.setItems(items);
 
     //    // Pagos
-    //    List<InvoicePayment> payments = new ArrayList<>();
     //    InvoicePayment payment = new InvoicePayment();
     //    payment.setPaymentDate(OptUtil.parseLocalDateTime("2024-06-03T14:44:56"));
     //    payment.setPaymentFormCode("28");
@@ -1448,7 +1445,6 @@ public class Examples {
     //    invoice.setItems(items);
 
     //    // Pagos
-    //    List<InvoicePayment> payments = new ArrayList<>();
     //    InvoicePayment payment = new InvoicePayment();
     //    payment.setPaymentDate(OptUtil.parseLocalDateTime("2024-06-03T14:44:56"));
     //    payment.setPaymentFormCode("28");
@@ -2330,7 +2326,6 @@ public class Examples {
 //        invoice.setItems(items);
 //
 //        // Pagos
-//        List<InvoicePayment> payments = new ArrayList<>();
 //        InvoicePayment payment = new InvoicePayment();
 //        payment.setPaymentDate("2026-02-09T10:00:00");
 //        payment.setPaymentFormCode("28");
@@ -2368,8 +2363,9 @@ public class Examples {
 //        paidInvoices.add(paidInvoice);
 //        payment.setPaidInvoices(paidInvoices);
 //
-//        payments.add(payment);
-//        invoice.setPayments(payments);
+//        Complement complement = new Complement();
+//        complement.setPayment(payment);
+//        invoice.setComplement(complement);
 //
 //        ApiResponse<Invoice> apiResponse = client.getInvoiceService().create(invoice);
 //        System.out.println(apiResponse);
@@ -2396,7 +2392,6 @@ public class Examples {
 //        invoice.setRecipient(recipient);
 //
 //        // Pagos
-//        List<InvoicePayment> payments = new ArrayList<>();
 //        InvoicePayment payment = new InvoicePayment();
 //        payment.setPaymentDate("2024-06-03T14:44:56");
 //        payment.setPaymentFormCode("28");
@@ -2434,8 +2429,9 @@ public class Examples {
 //        paidInvoices.add(paidInvoice);
 //        payment.setPaidInvoices(paidInvoices);
 //
-//        payments.add(payment);
-//        invoice.setPayments(payments);
+//        Complement complement = new Complement();
+//        complement.setPayment(payment);
+//        invoice.setComplement(complement);
 //
 //        ApiResponse<Invoice> apiResponse = client.getInvoiceService().create(invoice);
 //        System.out.println(apiResponse);
@@ -2498,7 +2494,6 @@ public class Examples {
 //        invoice.setItems(items);
 //
 //        // Pagos
-//        List<InvoicePayment> payments = new ArrayList<>();
 //        InvoicePayment payment = new InvoicePayment();
 //        payment.setPaymentDate("2024-06-03T14:44:56");
 //        payment.setPaymentFormCode("28");
@@ -2553,8 +2548,9 @@ public class Examples {
 //        paidInvoices.add(paidInvoice);
 //        payment.setPaidInvoices(paidInvoices);
 //
-//        payments.add(payment);
-//        invoice.setPayments(payments);
+//        Complement complement = new Complement();
+//        complement.setPayment(payment);
+//        invoice.setComplement(complement);
 //
 //        ApiResponse<Invoice> apiResponse = client.getInvoiceService().create(invoice);
 //        System.out.println(apiResponse);
@@ -2618,7 +2614,6 @@ public class Examples {
 //        invoice.setItems(items);
 //
 //        // Pagos
-//        List<InvoicePayment> payments = new ArrayList<>();
 //        InvoicePayment payment = new InvoicePayment();
 //        payment.setPaymentDate("2024-06-03T14:44:56");
 //        payment.setPaymentFormCode("28");
@@ -2672,8 +2667,9 @@ public class Examples {
 //        paidInvoices.add(paidInvoice);
 //        payment.setPaidInvoices(paidInvoices);
 //
-//        payments.add(payment);
-//        invoice.setPayments(payments);
+//        Complement complement = new Complement();
+//        complement.setPayment(payment);
+//        invoice.setComplement(complement);
 //
 //        ApiResponse<Invoice> apiResponse = client.getInvoiceService().create(invoice);
 //        System.out.println(apiResponse);
@@ -2738,7 +2734,6 @@ public class Examples {
 //        invoice.setItems(items);
 //
 //        // Pagos
-//        List<InvoicePayment> payments = new ArrayList<>();
 //        InvoicePayment payment = new InvoicePayment();
 //        payment.setPaymentDate("2024-06-03T14:44:56");
 //        payment.setPaymentFormCode("28");
@@ -2793,8 +2788,9 @@ public class Examples {
 //        paidInvoices.add(paidInvoice);
 //        payment.setPaidInvoices(paidInvoices);
 //
-//        payments.add(payment);
-//        invoice.setPayments(payments);
+//        Complement complement = new Complement();
+//        complement.setPayment(payment);
+//        invoice.setComplement(complement);
 //
 //        ApiResponse<Invoice> apiResponse = client.getInvoiceService().create(invoice);
 //        System.out.println(apiResponse);
